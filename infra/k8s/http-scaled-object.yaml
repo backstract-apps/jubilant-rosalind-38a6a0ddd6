@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jubilant-rosalind-38a6a0ddd6-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-43b1bd-coll-a09984b4bdd04a33a997bcfd989b7b91/ # e.g. /infallible-naveen-... jubilant-rosalind-38a6a0ddd6/
+  scaleTargetRef:
+    name: jubilant-rosalind-38a6a0ddd6-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jubilant-rosalind-38a6a0ddd6-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
